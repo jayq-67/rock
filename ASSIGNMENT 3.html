@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<head>
+    <title>P & S E‑Commerce</title>
+    <style>
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background:#f4f4f4; color:#222; }
+
+        
+        nav { background:#1a1a1a; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color:#fff; font-size: 24px; letter-spacing:1px; }
+        nav ul { list-style:none; display:flex; gap:25px; }
+        nav a { color:white; text-decoration:none; font-size:16px; position:relative; }
+        
+        nav a:hover { text-decoration: underline; }::after { width:100%; }
+
+        
+        .banner {
+            height:280px;
+            background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url('https://images.unsplash.com/photo-1523275335684-37898b6baf30') center/cover no-repeat;
+            display:flex; justify-content:center; align-items:center;
+            text-align:center; color:white;
+        }
+        .banner h2 { font-size:36px; }
+
+        
+        .products { padding:40px 20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px; }
+        .item {
+            background:white; padding:15px; border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,.1);
+            transition:transform .25s;
+        }
+        .item:hover { transform:translateY(-4px); }
+        .item img { width:100%; border-radius:8px; }
+        .item h3 { margin:10px 0; }
+        .item button {
+            margin-top:10px; width:100%; padding:10px;
+            border:none; background:#1a1a1a; color:white;
+            border-radius:6px; cursor:pointer;
+        }
+
+        
+        .form-box { background:white; width:330px; margin:40px auto; padding:20px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.1); }
+        .form-box h2 { text-align:center; margin-bottom:15px; }
+        .form-box input {
+            width:100%; padding:10px; margin-bottom:12px;
+            border:1px solid #aaa; border-radius:6px;
+        }
+        .error { font-size:13px; color:red; margin-bottom:8px; }
+
+        
+        .section { padding:30px; background:white; margin:20px; border-radius:10px; box-shadow:0 1px 5px rgba(0,0,0,.1); }
+        .section h3 { margin-bottom:10px; }
+        .section ul { margin-left:20px; }
+
+    </style>
+</head>
+<body>
+
+    
+    <nav>
+        <h1>P & S Store</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#about">About Us</a></li>
+        </ul>
+    </nav>
+
+    
+    <section class="banner" id="home">
+        <h2>Your Problems, Our Solutions</h2>
+    </section>
+
+    
+    <section class="products" id="products">
+        <div class="item">
+            <img src="https://images-cdn.ubuy.co.in/653dca4638b3b6351c03b03e-smart-watch-for-android-and-iphone.jpg" alt="product">
+            <h3>Smart Watch</h3>
+            <p>₹999</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="https://m.media-amazon.com/images/I/61yZfz75K2L.jpg" alt="product">
+            <h3>Wireless Earbuds</h3>
+            <p>₹1,499</p>
+            <button>Add to Cart</button>
+        </div>
+        <div class="item">
+            <img src="https://avstore.in/cdn/shop/products/AVStore-JBL-boombox2-1.jpg?v=1615208720&width=2048" alt="product">
+            <h3>Portable Speaker</h3>
+            <p>₹1,899</p>
+            <button>Add to Cart</button>
+        </div>
+    </section>
+
+    
+    <div class="form-box">
+        <h2>User Registration</h2>
+        <div id="reg-error" class="error"></div>
+        <input type="text" id="reg-name" placeholder="Full Name">
+        <input type="email" id="reg-email" placeholder="Email">
+        <input type="password" id="reg-pass" placeholder="Password">
+        <button onclick="signUpNow()">Register</button>
+    </div>
+
+    
+    <div class="form-box">
+        <h2>Login</h2>
+        <div id="log-error" class="error"></div>
+        <input type="email" id="log-email" placeholder="Email">
+        <input type="password" id="log-pass" placeholder="Password">
+        <button onclick="logInNow()">Login</button>
+    </div>
+
+    
+    <div class="section">
+        <h3>Orders List</h3>
+        <ul><li>No orders yet.</li></ul>
+    </div>
+
+    <div class="section">
+        <h3>Wishlist</h3>
+        <ul><li>Your wishlist is empty.</li></ul>
+    </div>
+
+    <div class="section">
+        <h3>Comments & Reviews</h3>
+        <ul><li>No reviews added.</li></ul>
+    </div>
+
+    <div class="section">
+        <h3>Customer Care</h3>
+        <p>Email: support@psstore.com</p>
+    </div>
+
+    <div class="section" id="about">
+        <h3>About Us</h3>
+        <p>P & S is a tech‑driven platform providing innovative products.</p>
+    </div>
+
+    
+    <script>
+function signUpNow() {
+  var name = document.getElementById('reg-name').value;
+  var email = document.getElementById('reg-email').value;
+  var pass = document.getElementById('reg-pass').value;
+
+  if (name === '' || email === '' || pass === '') {
+    alert('Please fill all fields');
+    return false;
+  }
+  alert('Registration successful');
+  return true;
+}
+
+function logInNow() {
+  var email = document.getElementById('log-email').value;
+  var pass = document.getElementById('log-pass').value;
+
+  if (email === '' || pass === '') {
+    alert('Please fill all fields');
+    return false;
+  }
+  alert('Login successful');
+  return true;
+}
+</script>
+
+<div class="section" id="contact">
+        <h3>Contact Us</h3>
+        <p>Email: support@psstore.com</p>
+        <p>Phone: +91 90000 12345</p>
+    </div>
+
+</body>
+</html>
